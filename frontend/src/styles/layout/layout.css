@@ -1,0 +1,585 @@
+header {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: start;
+    align-items: center;
+    width: auto;
+    height: 12vh;
+}
+
+.header-menu {
+    position: sticky;
+    top: 0;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--backgroud-header);
+    animation: dropdown-appear .5s ease-out;
+    width: 50%;
+}
+
+.dropdown-menu.activo {
+    display: flex;
+}
+
+.dropdown-menu.activo ul {
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+    align-items: center;
+    width: 100%;
+    padding: 1rem;
+}
+
+.link-menu-categoria {
+    font-size: 1.3rem;
+    font-family: var(--fuente-secundaria);
+}
+
+#restaurante-titulo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    letter-spacing: .085rem;
+    font-family: var(--fuente-primaria);
+    font-size: var(--tamaño-titulo);
+    margin: 0 auto;
+}
+
+/* Cartas platos */
+.lista-cartas {
+    list-style: none;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: .25rem;
+    margin: 1rem .15rem;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.titulo {
+    margin: 1.8rem auto;
+    width: fit-content;
+    font-size: 1.5rem;
+}
+
+.carta-plato-layout {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    width: 48%;
+    height: auto;
+}
+
+.div-imagen-plato {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 200px;
+}
+
+.imagen-plato {
+    width: 100%;
+    max-width: 300px;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.div-imagen-plato-expandido {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 300px;
+}
+
+
+.plato-nombre-layout {
+    margin: .8rem 0;
+    height: calc(var(--tamaño-nombre) * 2.5);
+    overflow: auto;
+}
+
+.auth-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    justify-content: center;
+    width: clamp(150px, 220px, 300px);
+
+    margin: 2.5rem auto;
+}
+
+.boton-stl-1 {
+    width: fit-content;
+}
+
+/* Gestion menu */
+.seccion-menu {
+    width: 100%;
+    height: auto;
+}
+
+.articulo-carta {
+    width: 100%;
+    height: 100%;
+}
+
+.gestion-menu-layout {
+    padding: 2rem;
+}
+
+.gestion-nav {
+    display: flex;
+    gap: 1rem;
+    margin-left: 1.5rem;
+}
+
+.gestion-titulo {
+    margin-left: 1.5rem;
+    margin-bottom: 2rem;
+    font-size: var(--tamaño-titulo);
+}
+
+.gestion-container {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 2rem .5rem;
+    max-width: 100%;
+}
+
+.gestion-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+}
+
+.gestion-subtitulo {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.boton-crear {
+    display: flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.5rem;
+}
+
+.seccion-crear {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: inherit;
+}
+
+.seccion-existentes {
+    max-width: inherit;
+}
+
+.contenedor-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.contenedor-categorias-temp{
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.label-wrapper {
+    width: fit-content;
+}
+
+.label-input {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 1rem;
+    padding: 0 .4rem;
+}
+
+.input-categoria {
+    padding: 0.5rem;
+    font-size: 1rem;
+}
+
+.boton-crear-submit {
+    width: auto;
+    height: auto;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+}
+
+/* Gestion platos */
+
+.contenedor-platos-viejos {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+    width: 95%;
+    min-height: 15vh;
+}
+
+.plato-viejo-wrapper {
+    position: relative;
+    padding: 1rem;
+}
+
+.boton-admin-wrapper {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+}
+
+.error-msj {
+    min-height: 1rem;
+    font-size: .9rem;
+    width: fit-content;
+}
+
+.aviso-platos-msj {
+    font-size: .9rem;
+}
+
+.inp-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    flex-grow: 1;
+}
+
+.inp-wrapper-categoria-nombre{
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    width: 65%;
+}
+
+.inp-wrapper-categoria-activo{
+    width: 30%;
+}
+
+.plato-viejo-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.fila-nombre-precio {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+}
+
+.label-nombre {
+    width: 90%;
+}
+
+.label-precio {
+    width: 80%;
+}
+
+.fila-descripcion-activo {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+}
+
+.label-descripcion {
+    flex: 1;
+}
+
+.label-activo {
+    width: fit-content;
+    min-width: 4rem;
+    align-items: center;
+}
+
+
+
+.label-plato {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+    font-size: 1rem;
+}
+
+.label-imagen {
+    gap: 0.5rem;
+    overflow: auto;
+}
+
+.input-plato {
+    padding: 0.5rem;
+    font-size: 1rem;
+}
+
+.textarea-descripcion {
+    padding: 0.5rem;
+    font-size: 1rem;
+    min-height: 4rem;
+    resize: vertical;
+}
+
+.checkbox-activo {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+/* Gestion categoria */
+
+.contenedor-categorias-viejas {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+    justify-content: center;
+}
+
+.categoria-vieja-wrapper {
+    position: relative;
+    padding: 1rem;
+    width: 48%;
+}
+
+.categoria-vieja-contenido {
+    display: flex;
+    flex-direction: row;
+    gap: .2rem;
+}
+
+.input-imagen {
+    font-size: 0.9rem;
+}
+
+.fila-nombre-activo{
+    display: flex;
+    flex-direction: row;
+    gap: .5rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* Select categorias */
+.fila-categoria-imagen {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.label-categoria {
+    width: 75%;
+}
+
+.select-categoria {
+    padding: 0.5rem;
+    font-size: 1rem;
+}
+
+.card-shadow {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    height: 105vh;
+    width: 100vw;
+}
+
+.carta-expandida {
+    height: auto;
+    width: 95%;
+    max-width: 500px;
+}
+
+.detalles-carta-expandida {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.plato-nombre-carta-expandida {
+    font-size: calc(var(--tamaño-titulo) * 1.01);
+    margin: .5rem 0;
+}
+
+.plato-precio-carta-expandida {
+    font-size: calc(var(--tamaño-precio) * 1.2);
+    margin: .15rem 0;
+}
+
+.plato-descripcion-carta-expandida {
+    font-size: calc(var(--tamaño-nombre) * .85);
+    line-break: anywhere;
+}
+
+.boton-cerrar {
+    border-radius: 5px;
+    float: right;
+}
+
+.nav-pag{
+    display: flex;
+    flex-direction: row;
+    gap: .7rem;
+    padding: .5rem;
+    flex-wrap: wrap;
+}
+
+.wrapper-busqueda-platos {
+    display: flex;
+    flex-direction: row;
+    align-items: end;
+    gap: 2.5rem;
+}
+
+.busqueda-platos-coincidencia{
+    display: inline-flex;
+    flex-grow: 1;
+    flex-direction: column;
+    position: relative;
+    margin-right: .5rem;
+}
+
+.platos-coincidencia{
+    display: inline-flex;
+    flex-direction: column;
+    gap: .1rem;
+    position: absolute;
+    z-index: 999;
+    top: 100%;
+    width: 100%;
+    background-color: var(--color-terciario);
+    border-radius: .3rem;
+}
+
+.busqueda-sugerencia{
+    width: 100%;
+}
+
+.boton-busqueda{
+    padding: .45rem .35rem;
+}
+
+.nav-busqueda{
+    display: flex;
+    align-items: end;
+    width: 50%;
+}
+
+.boton-busqueda{
+    margin-bottom: .3rem;
+
+}
+
+@media (min-width: 577px) {
+    .carta-plato-layout {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        width: 47%;
+        height: auto;
+    }
+
+    .imagen-plato {
+        width: 95%;
+    }
+
+    header {
+        height: 14vh;
+    }
+
+    #restaurante-titulo {
+        font-size: calc(var(--tamaño-titulo) * 1.025);
+    }
+
+    #menu-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+}
+
+@media (min-width: 700px) {
+    .carta-plato-layout {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        width: 31%;
+        height: auto;
+    }
+
+    .imagen-plato {
+        width: 96%;
+    }
+
+    header {
+        height: 16vh;
+    }
+
+    #restaurante-titulo {
+        font-size: calc(var(--tamaño-titulo) * 1.05);
+    }
+
+    #menu-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .fila-categoria-imagen {
+        flex-direction: row;
+    }
+
+}
+
+@media (min-width: 990px) {
+    .carta-plato-layout {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        width: 24%;
+        height: auto;
+    }
+
+    .imagen-plato {
+        width: 94%;
+    }
+
+    #restaurante-titulo {
+        font-size: calc(var(--tamaño-titulo) * 1.075);
+    }
+
+    #menu-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+}
+
+@media (min-width: 1200px) {
+    .carta-plato-layout {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        width: 19%;
+        height: auto;
+    }
+}

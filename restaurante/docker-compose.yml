@@ -1,0 +1,44 @@
+services:
+  db-restaurante:
+    image: mariadb:10.11
+    container_name: mariadb_server
+    healthcheck:
+      test: [ "CMD", "healthcheck.sh", "--connect", "--innodb_initialized" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    environment:
+      MARIADB_ROOT_PASSWORD: ${ROOT_PSW_DB:?Error root psw no definida}
+      MARIADB_DATABASE: ${NAME_DB:-restaurante}
+      MARIADB_USER: ${USER_DB:-user}
+      MARIADB_PASSWORD: ${PSW_DB:?Error psw DB no definida}
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  app-restaurante:
+    image: takitouh/v1-restaurante:1.0.0
+    container_name: restaurante-app-v1
+    ports:
+      - "8081:8080"
+    restart: on-failure
+    environment:
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_URL: ${URL_DB:?Error URL DB no definida}
+      SPRING_DATASOURCE_USERNAME: ${USER_DB:-user}
+      SPRING_DATASOURCE_PASSWORD: ${PSW_DB:?Error psw DB no definida}
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.mariadb.jdbc.Driver
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      RUTA_IMAGENES: "/tmp/app-restaurante/imagenes-platos"
+      SECURITY_JWT_PRIVATE_KEY: ${JWT_SECRET:?Error es necesario la llave privada JWT}
+      SECURITY_JWT_USER_GENERATOR: ${JWT_SUBJECT:?Error es necesario el issuer}
+      ADMIN_PSW: ${ADMIN_PSW:?Error es necesario definir la psw del administrador}
+    volumes:
+      - "./imagenes-platos:/tmp/app-restaurante/imagenes-platos"
+    depends_on:
+      db-restaurante:
+        condition: service_healthy
+
+volumes:
+  db_data:

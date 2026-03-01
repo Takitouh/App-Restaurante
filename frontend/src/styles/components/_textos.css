@@ -1,0 +1,54 @@
+.titulo {
+    text-decoration: black underline;
+}
+
+    .plato-nombre, .plato-precio{
+    color: var(--color-negro);
+
+}
+
+.plato-nombre{
+    font-family: var(--fuente-primaria);
+    font-size: var(--tamaño-nombre);
+}
+
+.plato-precio{
+    font-family: var(--fuente-secundaria);
+    font-size: var(--tamaño-precio);
+}
+
+/* Gestion menu */
+
+.gestion-titulo {
+    color: var(--color-blanco);
+    font-family: var(--fuente-primaria);
+}
+
+.gestion-subtitulo {
+    font-family: var(--fuente-primaria);
+
+}
+
+.link-menu-categoria{
+    text-decoration: none;
+    color: var(--color-negro);
+    background-color: inherit;
+}
+
+.error-msj{
+    color: var(--color-rojo-claro);
+}
+
+.aviso-platos-msj{
+    color: dimgray;
+}
+
+.plato-descripcion{
+    color: rgba(0, 0, 0, 0.7);
+    font-family: var(--fuente-secundaria);
+}
+
+.pag-link{
+    text-decoration: dotted;
+    font-size: 1.1rem;
+}

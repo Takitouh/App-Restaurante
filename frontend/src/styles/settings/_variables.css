@@ -1,0 +1,25 @@
+:root{
+    --fuente-primaria: 'Poppins', sans-serif;
+    --fuente-secundaria: 'Roboto', sans-serif;
+
+    --color-primario: #A45C60;
+    --color-secundario: #B87E7A;
+    --color-terciario: #CC9F94;
+    --color-negro: black;
+    --color-blanco: #F8F8F8;
+    --color-verde-claro: #4CAF50;
+    --color-verde-oscuro: #45a049;
+    --color-rojo-claro: #b35151;
+    --color-rojo-oscuro: #ae3b3b;
+    --color-azul-claro: #5170b3;
+    --color-azul-oscuro: #5166b3;
+
+    --background-carta: linear-gradient(180deg, #D4ADA5 0%, #CC9F94 50%, #B87E7A 100%);
+    --backgroud-header: rgba(164, 92, 96, 0.85);
+
+
+    --radio-borde-carta: 1rem;
+    --tamaño-titulo: 1.525rem;
+    --tamaño-nombre: 1.2rem;
+    --tamaño-precio: 1rem;
+}

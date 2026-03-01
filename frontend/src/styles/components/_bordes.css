@@ -1,0 +1,4 @@
+.borde-negro-medio{
+    border: var(--color-negro) 4px solid;
+    border-radius: var(--radio-borde-carta);
+}
