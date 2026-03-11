@@ -1,0 +1,356 @@
+@startuml Backend-Restaurante
+!theme plain
+skinparam classBackgroundColor #FEFEFE
+skinparam classBorderColor #333333
+skinparam linetype ortho
+
+package "Controller" #E8F5E9 {
+    class AuthController {
+        -serviceUserDetails: ServiceUserDetails
+        +AuthController(serviceUserDetails: ServiceUserDetails)
+        +logIn(authLogIn: AuthLogIn): ResponseEntity<String>
+    }
+
+    class CategoriaController {
+        -categoriaService: CategoriaService
+        +CategoriaController(categoriaService: CategoriaService)
+        +obtenerUno(id: Long): RespuestaCategoriaNombreYExistPlatosDTO
+        +obtenerTodos(): ResponseEntity<List<RespuestaCategoriaNombreYExistPlatosDTO>>
+        +crear(dtos: List<CrearCategoriaPlatoDTO>): ResponseEntity<List<RespuestaCategoriaNombreYExistPlatosDTO>>
+        +editar(id: Long, dto: EditarCategoriaPlatoDTO): ResponseEntity<String>
+        +eliminar(id: Long): ResponseEntity<String>
+    }
+
+    class MenuController {
+        -menuService: MenuService
+        +MenuController(menuService: MenuService)
+        +obtenerTodos(): List<CategoriaMenuDTO>
+    }
+
+    class PlatoController {
+        -platoService: PlatoService
+        +PlatoController(platoService: PlatoService)
+        +busquedaCoincidentePlatoNombre(coincidencia: String): ResponseEntity<List<String>>
+        +obtenerPorNombre(nombre: String): ResponseEntity<RespuestaPlatoConIDDTO>
+        +obtenerPorNombreCategoria(idCat: Long, pageable: Pageable): Page<RespuestaPlatoConIDDTO>
+        +crear(dtos: Set<CrearPlatoDTO>, imgs: List<MultipartFile>): List<RespuestaPlatoConIDDTO>
+        +editar(id: Long, dto: EditarPlatoDTO, img: MultipartFile): String
+        +eliminar(id: Long): String
+    }
+}
+
+package "Service" #E3F2FD {
+    interface CategoriaService {
+        +crear(dto: List<CrearCategoriaPlatoDTO>): List<RespuestaCategoriaNombreYExistPlatosDTO>
+        +editar(id: Long, dto: EditarCategoriaPlatoDTO): String
+        +obtenerUno(id: Long): RespuestaCategoriaNombreYExistPlatosDTO
+        +obtenerTodos(): List<RespuestaCategoriaNombreYExistPlatosDTO>
+        +eliminar(id: Long): String
+        +obtenerCategorias(): List<Categoria>
+    }
+
+    interface MenuService {
+        +menuObtenerTodos(): List<CategoriaMenuDTO>
+    }
+
+    interface PlatoService {
+        +crear(dtoSet: Set<CrearPlatoDTO>, imgs: List<MultipartFile>): List<RespuestaPlatoConIDDTO>
+        +editar(id: Long, dto: EditarPlatoDTO, img: MultipartFile): String
+        +adminObtenerTodos(pageable: Pageable): Page<RespuestaPlatoConIDDTO>
+        +obtenerPorNombreCategoria(idCat: Long, pageable: Pageable): Page<RespuestaPlatoConIDDTO>
+        +obtenerPorNombre(nombre: String): Optional<RespuestaPlatoConIDDTO>
+        +eliminar(id: Long): String
+        +obtenerNombresCoincidentes(coincidencia: String): List<String>
+    }
+
+    interface ImgService {
+        +actualizarImagen(img: MultipartFile): String
+        +validarImagen(img: MultipartFile): void
+        +guardarImagenesEnDisco(imgs: List<MultipartFile>): Set<String>
+    }
+}
+
+package "Service.Impl" #FFF3E0 {
+    class CategoriaServiceImpl {
+        -repoCategoria: IRepositoryCategoria
+        +CategoriaServiceImpl(repoCategoria: IRepositoryCategoria)
+        +crear(dtos: List<CrearCategoriaPlatoDTO>): List<RespuestaCategoriaNombreYExistPlatosDTO>
+        +editar(id: Long, dto: EditarCategoriaPlatoDTO): String
+        +obtenerUno(id: Long): RespuestaCategoriaNombreYExistPlatosDTO
+        +obtenerTodos(): List<RespuestaCategoriaNombreYExistPlatosDTO>
+        +eliminar(id: Long): String
+        +obtenerCategorias(): List<Categoria>
+    }
+
+    class MenuServiceImpl {
+        -categoriaService: CategoriaService
+        +MenuServiceImpl(categoriaService: CategoriaService)
+        +menuObtenerTodos(): List<CategoriaMenuDTO>
+    }
+
+    class PlatoServiceImpl {
+        -repoPlato: IRepositoryPlato
+        -repoCategoria: IRepositoryCategoria
+        -imgService: ImgService
+        +PlatoServiceImpl(repoPlato: IRepositoryPlato, repoCategoria: IRepositoryCategoria, imgService: ImgService)
+        +crear(dtoSet: Set<CrearPlatoDTO>, imgs: List<MultipartFile>): List<RespuestaPlatoConIDDTO>
+        +editar(id: Long, platoDTO: EditarPlatoDTO, img: MultipartFile): String
+        +adminObtenerTodos(pageable: Pageable): Page<RespuestaPlatoConIDDTO>
+        +obtenerPorNombreCategoria(idCat: Long, pageable: Pageable): Page<RespuestaPlatoConIDDTO>
+        +obtenerPorNombre(nombre: String): Optional<RespuestaPlatoConIDDTO>
+        +eliminar(id: Long): String
+        +obtenerNombresCoincidentes(coincidencia: String): List<String>
+    }
+
+    class ImgServiceImpl {
+        -rutaCarpetaImagenes: String
+        -guardarImagenEnWebp(img: MultipartFile, ruta: Path): void
+        -guardarImagenEnDisco(img: MultipartFile): String
+        +actualizarImagen(img: MultipartFile): String
+        +validarImagen(img: MultipartFile): void
+        +guardarImagenesEnDisco(imgs: List<MultipartFile>): Set<String>
+    }
+
+    class ServiceUserDetails {
+        -repositorioUsuario: IRepositoryUsuario
+        -passwordEncoder: PasswordEncoder
+        -jwtUtils: JWTUtils
+        +ServiceUserDetails(repositorioUsuario: IRepositoryUsuario, passwordEncoder: PasswordEncoder, jwtUtils: JWTUtils)
+        +loadUserByUsername(username: String): UserDetails
+        +autenticar(nombreUsuario: String, psw: String): Authentication
+        +logIn(authLogIn: AuthLogIn): AuthResponse
+    }
+}
+
+package "Entity" #FCE4EC {
+    class Categoria {
+        -id: Long
+        -nombre: String
+        -activo: boolean
+        -platos: List<Plato>
+    }
+
+    class Plato {
+        -id: Long
+        -nombre: String
+        -precio: BigDecimal
+        -descripcion: String
+        -activo: Boolean
+        -rutaImagen: String
+        -categoria: Categoria
+    }
+
+    class Usuario {
+        -id: Long
+        -nombre: String
+        -password: String
+        -activo: Boolean
+        -cuentaExpirada: Boolean
+        -credencialExpirada: Boolean
+        -cuentaBloqueada: Boolean
+        -creadoEn: Timestamp
+        -editadoEn: Timestamp
+        -roles: Set<Rol>
+    }
+
+    class Rol {
+        -id: Long
+        -rol: String
+        -usuarios: Set<Usuario>
+        -permisos: Set<Permiso>
+    }
+
+    class Permiso {
+        -id: Long
+        -permiso: String
+        -roles: Set<Rol>
+    }
+}
+
+package "Repository" #F3E5F5 {
+    interface IRepositoryCategoria {
+        +buscarPorNombre(nombre: String): Optional<Categoria>
+        +countByNombre(nombre: String): int
+    }
+
+    interface IRepositoryPlato {
+        +obtenerPlatosPorNombreCategoria(idCat: Long, pageable: Pageable): Page<Plato>
+        +obtenerTodosPlatos(pageable: Pageable): Page<Plato>
+        +countByNombre(nombre: String): int
+        +findByNombre(nombre: String): Plato
+        +obtenerCoincidenciaNombres(coincidencia: String): List<String>
+    }
+
+    interface IRepositoryUsuario {
+        +obtenerPorNombre(nombreUsuario: String): Optional<Usuario>
+    }
+
+    interface IRepositoryRol {
+    }
+
+    interface IRepositoryPermiso {
+    }
+}
+
+package "DTO" #FFFDE7 {
+    class AuthLogIn <<record>> {
+        +nombreUsuario: String
+        +psw: String
+    }
+
+    class AuthResponse <<record>> {
+        +JWT: String
+    }
+
+    class CategoriaMenuDTO <<record>> {
+        +nombre: String
+        +platos: List<PlatoMenuDTO>
+    }
+
+    class PlatoMenuDTO <<record>> {
+        +nombre: String
+        +precio: BigDecimal
+        +descripcion: String
+        +urlImg: String
+    }
+
+    class CrearCategoriaPlatoDTO <<record>> {
+        +nombre: String
+        +activo: boolean
+    }
+
+    class EditarCategoriaPlatoDTO <<record>> {
+        +nombre: String
+        +activo: boolean
+    }
+
+    class RespuestaCategoriaNombreYExistPlatosDTO <<record>> {
+        +id: Long
+        +nombre: String
+        +hayPlatos: boolean
+        +activo: boolean
+    }
+
+    class CrearPlatoDTO <<record>> {
+        +nombre: String
+        +precio: BigDecimal
+        +descripcion: String
+        +idCategoria: Long
+    }
+
+    class EditarPlatoDTO <<record>> {
+        +nombre: String
+        +precio: BigDecimal
+        +descripcion: String
+        +activo: boolean
+        +idCategoria: Long
+    }
+
+    class RespuestaPlatoDTO <<record>> {
+        +nombre: String
+        +precio: BigDecimal
+        +descripcion: String
+        +nombreCategoria: String
+        +urlImg: String
+    }
+
+    class RespuestaPlatoConIDDTO <<record>> {
+        +id: Long
+        +activo: boolean
+        +nombre: String
+        +precio: BigDecimal
+        +descripcion: String
+        +nombreCategoria: String
+        +urlImg: String
+    }
+}
+
+package "Config" #EFEBE9 {
+    class ConfigSeguridad {
+        -jwtUtils: JWTUtils
+        -rutaCarpetaImagenes: String
+        +ConfigSeguridad(jwtUtils: JWTUtils)
+        +passwordEncoder(): PasswordEncoder
+        +authenticationManager(authenticationConfiguration: AuthenticationConfiguration): AuthenticationManager
+        +authenticationProvider(userDetailsService: UserDetailsService): AuthenticationProvider
+        +filterChain(http: HttpSecurity): SecurityFilterChain
+    }
+
+    class ConfigSetUp {
+        -passwordEncoder: PasswordEncoder
+        -repositorioRol: IRepositoryRol
+        -repositorioUsuario: IRepositoryUsuario
+        -rutaCarpetaImagenes: String
+        -pswAdmin: String
+        +ConfigSetUp(passwordEncoder: PasswordEncoder, repositorioRol: IRepositoryRol, repositorioUsuario: IRepositoryUsuario)
+        -inicializarDirectorioImagenes(): void
+        -inicializarUsuarios(): void
+        +run(args: String...): void
+    }
+
+    class ConfigWebMVC {
+        -rutaCarpetaImagenes: String
+        +addViewControllers(registry: ViewControllerRegistry): void
+        +addResourceHandlers(registry: ResourceHandlerRegistry): void
+    }
+
+    class JWTFilter {
+        -jwtUtils: JWTUtils
+        +JWTFilter(jwtUtils: JWTUtils)
+        #doFilterInternal(request: HttpServletRequest, response: HttpServletResponse, filterChain: FilterChain): void
+    }
+}
+
+package "Utils" #E0F7FA {
+    class JWTUtils {
+        -userGenerator: String
+        -keyJWT: String
+        +crearJWT(auth: Authentication): String
+        +verificarJWT(jwt: String): DecodedJWT
+        +obtenerClaimEspecifico(token: DecodedJWT, nombreClaim: String): Claim
+        +obtenerClaims(token: DecodedJWT): Map<String, Claim>
+        +obtenerDecodedJWTDeCookies(request: HttpServletRequest): Optional<DecodedJWT>
+    }
+}
+
+' === RELACIONES CONTROLLER -> SERVICE ===
+AuthController --> ServiceUserDetails
+CategoriaController --> CategoriaService
+MenuController --> MenuService
+PlatoController --> PlatoService
+
+' === RELACIONES SERVICE IMPL -> INTERFACE ===
+CategoriaServiceImpl ..|> CategoriaService
+MenuServiceImpl ..|> MenuService
+PlatoServiceImpl ..|> PlatoService
+ImgServiceImpl ..|> ImgService
+
+' === RELACIONES SERVICE IMPL -> REPOSITORY ===
+CategoriaServiceImpl --> IRepositoryCategoria
+PlatoServiceImpl --> IRepositoryPlato
+PlatoServiceImpl --> IRepositoryCategoria
+PlatoServiceImpl --> ImgService
+MenuServiceImpl --> CategoriaService
+ServiceUserDetails --> IRepositoryUsuario
+
+' === RELACIONES REPOSITORY -> ENTITY ===
+IRepositoryCategoria --> Categoria
+IRepositoryPlato --> Plato
+IRepositoryUsuario --> Usuario
+IRepositoryRol --> Rol
+IRepositoryPermiso --> Permiso
+
+' === RELACIONES ENTRE ENTITIES ===
+Plato "n" --> "1" Categoria : categoria
+Usuario "n" --> "n" Rol : roles
+Rol "n" --> "n" Permiso : permisos
+
+' === RELACIONES CONFIG ===
+ConfigSeguridad --> JWTUtils
+ConfigSeguridad --> JWTFilter
+JWTFilter --> JWTUtils
+ConfigSetUp --> IRepositoryRol
+ConfigSetUp --> IRepositoryUsuario
+ServiceUserDetails --> JWTUtils
+
+@enduml
