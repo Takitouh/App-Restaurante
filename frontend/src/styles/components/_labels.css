@@ -2,3 +2,12 @@
     font-family: var(--fuente-primaria);
     color: var(--color-negro);
 }
+
+.label-estado {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 0.5rem;
+    font-family: var(--fuente-primaria);
+    color: var(--color-negro);
+}

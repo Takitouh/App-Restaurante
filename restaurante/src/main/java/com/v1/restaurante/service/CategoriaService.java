@@ -7,7 +7,7 @@ import com.v1.restaurante.exceptionhandler.exceptions.EntityAlreadyExists;
 import java.util.List;
 
 public interface CategoriaService {
-    List<RespuestaCategoriaNombreYExistPlatosDTO> crear(List<CrearCategoriaPlatoDTO> dto) throws EntityAlreadyExists;
+    List<RespuestaCategoriaNombreYExistPlatosDTO> crear(List<CrearCategoriaDTO> dto) throws EntityAlreadyExists;
     String editar(Long id, EditarCategoriaPlatoDTO dto);
     RespuestaCategoriaNombreYExistPlatosDTO obtenerUno(Long id);
     List<RespuestaCategoriaNombreYExistPlatosDTO> obtenerTodos();

@@ -29,11 +29,6 @@ public class PlatoController {
         this.platoService = platoService;
     }
 
-//    @GetMapping("/get")
-//    public Page<RespuestaPlatoConIDDTO> obtenerTodos(Pageable pageable) {
-//        return platoService.adminObtenerTodos(pageable);
-//    }
-
     @GetMapping("/busqueda-platos/{nombre}")
     public ResponseEntity<List<String>> busquedaCoincidentePlatoNombre(@PathVariable(value = "nombre") @NotBlank String coincidencia){
         List<String> resultadoCoincidencias = platoService.obtenerNombresCoincidentes(coincidencia);

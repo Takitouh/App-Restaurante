@@ -1,30 +1,30 @@
-header{
+header {
     background-color: var(--backgroud-header);
     padding: 1.5rem 2rem;
 }
 
-body{
+body {
     background: radial-gradient(circle at center, #A45C60 0%, #B87E7A 25%, #CC9F94 50%, #D9B3AB 75%, #D4ADA5 100%);
 }
 
-input{
+input {
     background-color: var(--color-terciario);
 
 }
 
-h2, h5{
+h2, h5 {
     font-family: var(--fuente-primaria);
 }
 
-ul{
+ul {
     list-style: none;
 }
 
-html{
+html {
     scroll-behavior: smooth;
 }
 
-label, p, div, button{
+label, p, div, button {
     font-family: var(--fuente-secundaria);
 }
 

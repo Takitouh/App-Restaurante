@@ -343,7 +343,7 @@ export default function GestionPlatos() {
                             })}
                 </div>
             </div>
-            <PaginationNavBar platosPagination={platosPaginacion}/>
+            <PaginationNavBar pagination={platosPaginacion} url={"/admin/menu/platos?page="}/>
         </div>
     )
 }

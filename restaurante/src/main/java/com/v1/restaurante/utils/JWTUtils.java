@@ -4,7 +4,6 @@ import com.auth0.jwt.JWT;
 import com.auth0.jwt.JWTVerifier;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTVerificationException;
-import com.auth0.jwt.exceptions.SignatureVerificationException;
 import com.auth0.jwt.interfaces.Claim;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import jakarta.servlet.http.Cookie;
@@ -28,7 +27,9 @@ public class JWTUtils {
 
     public String crearJWT(Authentication auth) {
         Algorithm algorithm = Algorithm.HMAC256(this.keyJWT);
-        String usuario = auth.getName();
+        UserDetailsImpl user = (UserDetailsImpl) auth.getPrincipal();
+
+        String usuario = user.getUsername();
         String listaAuth = auth.getAuthorities().stream().map(GrantedAuthority::getAuthority).collect(
                 Collectors.joining(",")
         );
@@ -37,6 +38,7 @@ public class JWTUtils {
                 .withSubject(usuario)
                 .withIssuedAt(new Date())
                 .withClaim("autoridades", listaAuth)
+                .withClaim("idUser", user.getIdUser())
                 // 2 horas de vida
                 .withExpiresAt(new Date(System.currentTimeMillis() + 7200000))
                 .withJWTId(UUID.randomUUID().toString())
@@ -52,8 +54,12 @@ public class JWTUtils {
             JWTVerifier jwtVerifier = JWT.require(algorithm).withIssuer(this.userGenerator).build();
             return jwtVerifier.verify(jwt);
         } catch (JWTVerificationException e) {
-           throw new JWTVerificationException("Verificacion de JWT fallida.", e.getCause());
+            throw new JWTVerificationException("Verificacion de JWT fallida.", e.getCause());
         }
+    }
+
+    public DecodedJWT stringJWTADecodedJWT(String jwt) {
+        return JWT.decode(jwt);
     }
 
     public Claim obtenerClaimEspecifico(DecodedJWT token, String nombreClaim) {
@@ -64,10 +70,10 @@ public class JWTUtils {
         return token.getClaims();
     }
 
-    public Optional<DecodedJWT> obtenerDecodedJWTDeCookies(HttpServletRequest request){
+    public Optional<DecodedJWT> obtenerDecodedJWTDeCookies(HttpServletRequest request) {
         Cookie[] cookies = request.getCookies();
 
-        if (cookies == null){
+        if (cookies == null) {
             return Optional.empty();
         }
 
@@ -75,7 +81,7 @@ public class JWTUtils {
         Optional<Cookie> cookieJWT = Arrays.stream(cookies).filter(cookie -> cookie.getName().equals("COOKIE_JWT")
         ).findFirst();
 
-        if (cookieJWT.isEmpty()){
+        if (cookieJWT.isEmpty()) {
             return Optional.empty();
         }
 

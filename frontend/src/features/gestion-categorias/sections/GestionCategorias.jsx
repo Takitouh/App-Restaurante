@@ -3,6 +3,8 @@ import BotonEliminar from "../../../components/BotonEliminar.jsx";
 import BotonActualizar from "../../../components/BotonActualizar.jsx";
 import CategoriaService from "../../../services/CategoriaService.js";
 import LabelCheckbox from "../../../components/LabelCheckbox.jsx";
+import {useEffectCategorias} from "../../gestion-platos/hooks/useEffectCategorias.js";
+import {useNavigate} from "react-router-dom";
 
 export default function GestionCategorias() {
     const [categoriasTemporales, setCategoriasTemporales] = useState([{
@@ -14,23 +16,11 @@ export default function GestionCategorias() {
     const [categoriasViejas, setCategoriasViejas] = useState([])
     const [categoriasObtenidas, setCategoriasObtenidas] = useState(false)
     const [cargando, setCargando] = useState(false)
+    const navigate = useNavigate()
 
 
-    // Hook para obtener categorias
-    useEffect(() => {
-        const categorias = async () => {
-            const respuestaCategs = await CategoriaService.obtenerCategorias()
-            if (respuestaCategs.length !== 0) {
 
-                setCategoriasViejas(respuestaCategs)
-            }
-        }
-
-        if (!categoriasObtenidas) {
-            setCategoriasObtenidas(true)
-            categorias()
-        }
-    })
+    useEffectCategorias(navigate, setCategoriasViejas)
 
 
     function generarCategoriaTemporal() {
@@ -224,7 +214,6 @@ export default function GestionCategorias() {
                                                        nameProp={"activo"}
                                                        typeProp={"checkbox"} extraInputClass={"checkbox-activo"}
                                                        onChangeFunc={(e) => {
-                                                           console.log(categoriaVieja)
                                                            categoriaVieja.activo = e.target.checked
                                                            categoriaVieja.dirty = true
 

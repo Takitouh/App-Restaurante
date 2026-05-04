@@ -4,6 +4,7 @@ import com.v1.restaurante.dto.AuthLogIn;
 import com.v1.restaurante.dto.AuthResponse;
 import com.v1.restaurante.service.impl.ServiceUserDetails;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,7 +20,7 @@ public class AuthController {
     }
 
     @PostMapping("/log-in")
-    public ResponseEntity<String> logIn(@RequestBody AuthLogIn authLogIn) {
+    public ResponseEntity<AuthResponse> logIn(@RequestBody AuthLogIn authLogIn) {
         AuthResponse authResponse = serviceUserDetails.logIn(authLogIn);
         ResponseCookie cookieJWT = ResponseCookie.from("COOKIE_JWT", authResponse.JWT())
                 .httpOnly(true)
@@ -29,8 +30,9 @@ public class AuthController {
                 .path("/")
                 .build();
 
-
-        return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, cookieJWT.toString()).body("Log in successful.");
+        HttpHeaders headers = new HttpHeaders();
+        headers.add(HttpHeaders.SET_COOKIE, cookieJWT.toString());
+        return ResponseEntity.ok().headers(headers).body(authResponse);
     }
 
 }

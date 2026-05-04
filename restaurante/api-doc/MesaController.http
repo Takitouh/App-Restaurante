@@ -1,0 +1,30 @@
+### Crear mesas
+POST http://localhost:8080/api/v1/mesa/post
+Content-Type: application/json
+
+[
+  {
+    "numMesa": 1
+  },
+  {
+    "numMesa": 2
+  },
+  {
+    "numMesa": 3
+  }
+]
+
+### Obtener todas las mesas
+GET http://localhost:8080/api/v1/mesa/get
+
+### Editar mesa con id 1
+PATCH http://localhost:8080/api/v1/mesa/patch/1
+Content-Type: application/json
+
+{
+  "numMesa": 10,
+  "activo": true
+}
+
+### Eliminar mesa con id 3
+DELETE http://localhost:8080/api/v1/mesa/delete/3

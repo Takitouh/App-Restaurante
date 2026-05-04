@@ -55,12 +55,15 @@ public class ConfigSeguridad {
         return http.csrf(AbstractHttpConfigurer::disable).sessionManagement(sessionManag -> {
             sessionManag.sessionCreationPolicy(SessionCreationPolicy.STATELESS);
         }).authorizeHttpRequests(httpRequest -> {
-            /* ADMIN */
-            httpRequest.requestMatchers("/api/v1/categoria-plato/**", "/api/v1/plato/**"
+            httpRequest
+                    /* VENDEDOR */
+                    .requestMatchers("/api/v1/venta/**", "/api/v1/mesa/get-activas").hasRole("VENDEDOR")
+                    /* ADMIN */
+                    .requestMatchers("/api/v1/vendedor/**", "/api/v1/categoria-plato/**", "/api/v1/plato/**", "/api/v1/mesa/**"
                     ).hasRole("ADMIN")
                     /* Publico */
                     .requestMatchers("/login", "/menu", "/index.html", "/assets/**", "/*.js", "/*.css", "/imgs/**",
-                            "/admin-menu/**", "/api/v1/auth/log-in", "/api/v1/menu/**").permitAll()
+                            "/api/v1/auth/log-in", "/api/v1/menu/**").permitAll()
                     .anyRequest().denyAll();
         }).exceptionHandling(excep -> {
             excep.authenticationEntryPoint(((request, response, authException) -> {

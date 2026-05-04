@@ -1,6 +1,6 @@
 package com.v1.restaurante.controller;
 
-import com.v1.restaurante.dto.CrearCategoriaPlatoDTO;
+import com.v1.restaurante.dto.CrearCategoriaDTO;
 import com.v1.restaurante.dto.EditarCategoriaPlatoDTO;
 import com.v1.restaurante.dto.RespuestaCategoriaNombreYExistPlatosDTO;
 import com.v1.restaurante.exceptionhandler.exceptions.EntityAlreadyExists;
@@ -33,7 +33,7 @@ public class CategoriaController {
     }
 
     @PostMapping("/post")
-    public ResponseEntity<List<RespuestaCategoriaNombreYExistPlatosDTO>> crear(@RequestBody @Valid List<CrearCategoriaPlatoDTO> dtos) throws EntityAlreadyExists {
+    public ResponseEntity<List<RespuestaCategoriaNombreYExistPlatosDTO>> crear(@RequestBody @Valid List<CrearCategoriaDTO> dtos) throws EntityAlreadyExists {
         return new ResponseEntity<>(categoriaService.crear(dtos), HttpStatus.CREATED);
     }
 

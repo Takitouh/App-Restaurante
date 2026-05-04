@@ -22,10 +22,10 @@ public class Usuario {
     @Column(unique = true)
     private String nombre;
     private String password;
-    private Boolean activo;
-    private Boolean cuentaExpirada;
-    private Boolean credencialExpirada;
-    private Boolean cuentaBloqueada;
+    private Boolean enabled;
+    private Boolean accountNonExpired;
+    private Boolean credentialsNonExpired;
+    private Boolean accountNonLocked;
 
     @CreationTimestamp
     private Timestamp creadoEn;

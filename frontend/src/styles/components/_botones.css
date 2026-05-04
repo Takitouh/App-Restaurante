@@ -118,3 +118,169 @@
     background-color: var(--color-verde-oscuro);
     cursor: pointer;
 }
+
+
+.boton-confirmar-venta {
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.boton-confirmar-venta:hover {
+    background: #15803d;
+}
+
+.boton-editar-venta {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.boton-editar-venta:hover {
+    background: #1d4ed8;
+}
+
+.boton-cancelar-venta {
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.boton-cancelar-venta:hover {
+    background: #b91c1c;
+}
+
+.boton-nueva-venta {
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+
+.boton-nueva-venta:hover {
+    background: #15803d;
+}
+
+.boton-volver {
+    background: transparent;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.boton-volver:hover {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+}
+
+.boton-categoria-filtro {
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    color: #374151;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.boton-categoria-filtro:hover {
+    background: #f9fafb;
+    border-color: #D4A5A5;
+}
+
+.boton-categoria-filtro.activo {
+    background: #D4A5A5;
+    color: white;
+    border-color: #D4A5A5;
+}
+
+.boton-eliminar-item {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: transform 0.2s;
+}
+
+.boton-eliminar-item:hover {
+    transform: scale(1.1);
+}
+
+.boton-cantidad {
+    background: #e5e7eb;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.boton-cantidad:hover {
+    background: #d1d5db;
+}
+
+.boton-crear-orden {
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.boton-crear-orden:hover {
+    background: #15803d;
+}
+
+.boton-crear-orden.boton-desactivado,
+.boton-crear-orden:disabled {
+    background: #d1d5db;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.boton-crear-orden.boton-desactivado:hover,
+.boton-crear-orden:disabled:hover {
+    background: #d1d5db;
+}
+
+.boton-revertir {
+    background-color: var(--color-rojo-claro);
+    color: var(--color-negro);
+    border: none;
+    border-radius: 0.3rem;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.boton-revertir:hover {
+    background-color: var(--color-verde-claro);
+    cursor: pointer;
+}
+
+.icono-carrito-vacio {
+    font-size: 3rem;
+}

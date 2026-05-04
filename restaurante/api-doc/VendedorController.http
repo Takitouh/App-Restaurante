@@ -1,0 +1,29 @@
+### Crear vendedores
+POST http://localhost:8080/api/v1/vendedor/post
+Content-Type: application/json
+
+[
+  {
+    "nombre": "Juan",
+    "password": "password123"
+  },
+  {
+    "nombre": "María",
+    "password": "password456"
+  }
+]
+
+### Obtener todos los vendedores
+GET http://localhost:8080/api/v1/vendedor/get
+
+### Editar vendedor con id 1
+PATCH http://localhost:8080/api/v1/vendedor/patch/1
+Content-Type: application/json
+
+{
+  "nombre": "Juan Carlos Pérez",
+  "password": "newPassword123",
+}
+
+### Eliminar vendedor con id 2
+DELETE http://localhost:8080/api/v1/vendedor/delete/2

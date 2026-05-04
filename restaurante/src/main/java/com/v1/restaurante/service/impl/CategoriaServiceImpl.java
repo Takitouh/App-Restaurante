@@ -1,6 +1,6 @@
 package com.v1.restaurante.service.impl;
 
-import com.v1.restaurante.dto.CrearCategoriaPlatoDTO;
+import com.v1.restaurante.dto.CrearCategoriaDTO;
 import com.v1.restaurante.dto.EditarCategoriaPlatoDTO;
 import com.v1.restaurante.dto.RespuestaCategoriaNombreYExistPlatosDTO;
 import com.v1.restaurante.entity.Categoria;
@@ -29,9 +29,9 @@ public class CategoriaServiceImpl implements CategoriaService {
 
     @Transactional
     @Override
-    public List<RespuestaCategoriaNombreYExistPlatosDTO> crear(List<CrearCategoriaPlatoDTO> dtos) throws EntityAlreadyExists {
+    public List<RespuestaCategoriaNombreYExistPlatosDTO> crear(List<CrearCategoriaDTO> dtos) throws EntityAlreadyExists {
         List<Categoria> categoriasLista = new ArrayList<>();
-        for (CrearCategoriaPlatoDTO dto : dtos) {
+        for (CrearCategoriaDTO dto : dtos) {
             if (repoCategoria.countByNombre(dto.nombre()) > 1) {
                 log.warn("Intento de crear una categoria con un nombre existente: {}", dto.nombre());
                 throw new EntityAlreadyExists("Intento de crear una categoria con un nombre existente: " + dto.nombre());

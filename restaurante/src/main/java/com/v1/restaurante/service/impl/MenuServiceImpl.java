@@ -31,7 +31,7 @@ public class MenuServiceImpl implements MenuService {
         for (Categoria categ : categorias) {
             categoriaMenuDTOS.add(new CategoriaMenuDTO(categ.getNombre(), categ.getPlatos().stream().filter(Plato::getActivo).map(
                     p -> {
-                        return new PlatoMenuDTO(p.getNombre(), p.getPrecio(), p.getDescripcion(), p.getRutaImagen());
+                        return new PlatoMenuDTO(p.getId(), p.getNombre(), p.getPrecio(), p.getDescripcion(), p.getRutaImagen());
                     }
             ).collect(Collectors.toList())));
         }

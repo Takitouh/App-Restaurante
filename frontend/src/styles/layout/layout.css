@@ -212,6 +212,16 @@ header {
     padding: 0 .4rem;
 }
 
+.label-mesa{
+    width: 100%;
+}
+
+.input-num-mesa{
+    width: 80%;
+    padding: 0.5rem;
+    font-size: 1rem;
+}
+
 .input-categoria {
     padding: 0.5rem;
     font-size: 1rem;
@@ -377,6 +387,65 @@ header {
     align-items: center;
 }
 
+/* Gestion vendedores */
+.gestion-vendedores .vendedores-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+    width: 100%;
+}
+
+.gestion-vendedores .vendedores-grid--temp {
+    justify-content: flex-start;
+}
+
+.gestion-vendedores .vendedores-grid--existentes {
+    justify-content: center;
+}
+
+.gestion-vendedores .vendedor-card {
+    width: 100%;
+    padding: 1rem;
+}
+
+.gestion-vendedores .vendedor-fila {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    align-items: end;
+    padding-top: 0.4rem;
+}
+
+.gestion-vendedores .vendedor-checkbox-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3.5rem;
+}
+
+.gestion-vendedores .vendedor-vacio {
+    width: 100%;
+    min-height: 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Tarjeta eliminada */
+.gestion-vendedores .vendedor-eliminado-contenido {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    align-items: center;
+    padding-top: 0.5rem;
+}
+
+.gestion-vendedores .vendedor-eliminado-nombre-wrapper {
+    flex: 1;
+}
+
 /* Select categorias */
 .fila-categoria-imagen {
     display: flex;
@@ -490,6 +559,327 @@ header {
 
 }
 
+/* === GESTION VENTAS === */
+.ventas-header-principal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.ventas-contador {
+    margin-top: 0.5rem;
+}
+
+.contenedor-ventas-pendientes {
+    width: 100%;
+}
+
+.mensaje-sin-ventas {
+    padding: 3rem;
+    text-align: center;
+}
+
+.icono-vacio {
+    margin-bottom: 1rem;
+}
+
+.texto-principal {
+    margin-bottom: 0.5rem;
+}
+
+.grid-ventas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.venta-wrapper {
+    padding: 1.5rem;
+}
+
+.venta-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 1rem;
+}
+
+.venta-numero {
+    margin: 0;
+}
+
+.venta-info-secundaria {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.3rem;
+}
+
+.venta-badge-estado {
+    padding: 0.3rem 0.8rem;
+}
+
+.venta-items {
+    margin-bottom: 1rem;
+    padding: 1rem 0;
+}
+
+.venta-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.venta-total-wrapper {
+    margin-bottom: 1rem;
+}
+
+.venta-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.5rem;
+}
+
+.venta-botones {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.botones-secundarios {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.boton-confirmar-venta,
+.boton-nueva-venta {
+    width: 100%;
+    padding: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.boton-editar-venta,
+.boton-cancelar-venta {
+    padding: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.boton-nueva-venta {
+    padding: 0.75rem 1.5rem;
+    gap: 0.5rem;
+}
+
+/* === GESTION ORDENES === */
+.gestion-ordenes-container {
+    display: flex;
+    height: 100vh;
+}
+
+.panel-productos {
+    width: 65%;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.panel-productos-header {
+    margin-bottom: 1.5rem;
+}
+
+.panel-productos-header h2 {
+    margin: 1rem 0;
+}
+
+.boton-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.busqueda-wrapper {
+    margin-bottom: 1rem;
+}
+
+.input-busqueda-platos {
+    width: 100%;
+    padding: 0.75rem 1rem;
+}
+
+.categorias-filtro {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.boton-categoria-filtro {
+    padding: 0.5rem 1rem;
+}
+
+.grid-platos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* Panel Carrito */
+.panel-carrito {
+    width: 35%;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.carrito-header {
+    margin-bottom: 1.5rem;
+}
+
+.carrito-header h3 {
+    margin: 0;
+}
+
+.carrito-mesa {
+    margin-bottom: 1.5rem;
+}
+
+.carrito-items {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+}
+
+.carrito-vacio {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.icono-carrito-vacio {
+    margin-bottom: 0.5rem;
+}
+
+.lista-items-carrito {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.item-carrito {
+    padding: 0.75rem;
+}
+
+.item-carrito-info {
+    margin-bottom: 0.5rem;
+}
+
+.item-carrito-info h4 {
+    margin: 0 0 0.25rem 0;
+}
+
+.item-carrito-info p {
+    margin: 0;
+}
+
+.boton-eliminar-item {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.item-cantidad-controles {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.boton-cantidad {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.input-cantidad {
+    width: 3rem;
+    text-align: center;
+    padding: 0.25rem;
+}
+
+.item-subtotal {
+    margin-left: auto;
+}
+
+.carrito-propina {
+    margin-bottom: 1rem;
+}
+
+.carrito-totales {
+    padding: 1rem 0;
+    margin-bottom: 1rem;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.total-row.total-final {
+    padding-top: 0.75rem;
+}
+
+.boton-crear-orden {
+    width: 100%;
+    padding: 1rem;
+}
+
+/* TarjetaPlato */
+.tarjeta-plato {
+    padding: 1rem;
+    text-align: center;
+}
+
+.tarjeta-plato-imagen-wrapper {
+    margin-bottom: 0.75rem;
+}
+
+.tarjeta-plato-imagen {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto;
+    display: block;
+}
+
+.tarjeta-plato-info {
+    text-align: center;
+}
+
+.tarjeta-plato-nombre {
+    margin: 0 0 0.5rem 0;
+}
+
+.tarjeta-plato-precio {
+    margin: 0;
+}
+
+.input-propina{
+    width: 100%;
+    padding: .12rem .2rem;
+}
+
+
+
 @media (min-width: 577px) {
     .carta-plato-layout {
         display: flex;
@@ -548,6 +938,14 @@ header {
         flex-direction: row;
     }
 
+    .gestion-vendedores .vendedor-card {
+        width: 48%;
+    }
+
+    .gestion-vendedores .vendedor-fila {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
 }
 
 @media (min-width: 990px) {
@@ -570,6 +968,10 @@ header {
     #menu-icon {
         width: 42px;
         height: 42px;
+    }
+
+    .gestion-vendedores .vendedor-fila {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
 }

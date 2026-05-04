@@ -48,7 +48,143 @@
     font-family: var(--fuente-secundaria);
 }
 
+.gestion-vendedores .vendedor-label {
+    font-family: var(--fuente-secundaria);
+}
+
+.gestion-vendedores .vendedor-vacio {
+    color: dimgray;
+    font-family: var(--fuente-secundaria);
+}
+
+.vendedor-estado-eliminado {
+    color: var(--color-rojo-claro);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    margin: 0 0 0.5rem 0;
+}
+
 .pag-link{
     text-decoration: dotted;
     font-size: 1.1rem;
+}
+
+/* === GESTION VENTAS === */
+.ventas-contador {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.icono-vacio {
+    font-size: 4rem;
+}
+
+.texto-principal {
+    font-size: 1.3rem;
+    color: #666;
+}
+
+.texto-secundario {
+    color: #999;
+}
+
+.mensaje-sin-ventas {
+    background: white;
+    border-radius: 12px;
+}
+
+.venta-numero {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #1f2937;
+}
+
+.venta-info-secundaria {
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+.venta-badge-estado {
+    background: #fbbf24;
+    color: #78350f;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+.venta-item {
+    font-size: 0.9rem;
+}
+
+.item-cantidad-nombre {
+    color: #374151;
+}
+
+.item-precio {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.propina-label{
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.propina-monto{
+    font-weight: bold;
+    font-size: 1rem;
+    color: var(--color-negro);
+}
+
+.total-label {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.total-monto {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: var(--color-negro);
+}
+
+.total-row {
+    font-size: 0.95rem;
+}
+
+.total-monto {
+    font-weight: 600;
+}
+
+.total-row.total-final {
+    border-top: 1px solid #e5e7eb;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.total-monto-final {
+    color: #D4A5A5;
+    font-size: 1.5rem;
+}
+
+.item-nombre {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.item-precio-unitario {
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+.input-cantidad {
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.item-subtotal {
+    font-weight: 600;
+    color: #1f2937;
 }

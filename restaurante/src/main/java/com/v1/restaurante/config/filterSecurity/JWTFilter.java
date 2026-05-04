@@ -2,6 +2,7 @@ package com.v1.restaurante.config.filterSecurity;
 
 import com.auth0.jwt.interfaces.DecodedJWT;
 import com.v1.restaurante.utils.JWTUtils;
+import com.v1.restaurante.utils.UserDetailsImpl;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -40,11 +41,13 @@ public class JWTFilter extends OncePerRequestFilter {
 
         log.debug("Se encontro un JWT en las cookies.");
         String usuario = decodedJWT.get().getSubject();
+        Long idUser = decodedJWT.get().getClaim("idUser").asLong();
         String listaAuth = decodedJWT.get().getClaim("autoridades").asString();
-
         Collection<GrantedAuthority> listaGrantedAuthority = AuthorityUtils.commaSeparatedStringToAuthorityList(listaAuth);
+        UserDetailsImpl userDetails = new UserDetailsImpl(idUser, usuario, listaGrantedAuthority, true, true, true, true, null);
+
         SecurityContext securityContext = SecurityContextHolder.getContext();
-        Authentication authentication = new UsernamePasswordAuthenticationToken(usuario, null, listaGrantedAuthority);
+        Authentication authentication = new UsernamePasswordAuthenticationToken(userDetails, null, listaGrantedAuthority);
 
         securityContext.setAuthentication(authentication);
         SecurityContextHolder.setContext(securityContext);

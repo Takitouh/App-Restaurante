@@ -1,0 +1,53 @@
+### Crear orden de venta
+POST http://localhost:8080/api/v1/venta/post
+Content-Type: application/json
+
+{
+  "numMesa": 2,
+  "detallesVenta": [
+    {
+      "idPlato": 1,
+      "cantidad": 2
+    },
+    {
+      "idPlato": 2,
+      "cantidad": 2
+    }
+  ]
+}
+
+### Confirmar orden de venta con id 1
+PATCH http://localhost:8080/api/v1/venta/confirmar/1
+
+### Editar venta con id 1
+PATCH http://localhost:8080/api/v1/venta/patch/1
+Content-Type: application/json
+
+{
+  "numMesa": 2,
+  "detallesVenta": [
+    {
+      "idPlato": 1,
+      "cantidad": 3
+    }
+  ]
+}
+
+### Cancelar/Eliminar venta con id 2
+DELETE http://localhost:8080/api/v1/venta/delete/2
+
+### Obtener vista previa de todas las ventas
+GET http://localhost:8080/api/v1/venta/get-ventas-vista-previa
+
+### Obtener vista previa de ventas PENDIENTE
+GET http://localhost:8080/api/v1/venta/get-ventas-vista-previa?estado=PENDIENTE
+
+### Obtener vista previa de ventas COMPLETA
+GET http://localhost:8080/api/v1/venta/get-ventas-vista-previa?estado=COMPLETA
+
+### Obtener vista previa de ventas CANCELADA
+GET http://localhost:8080/api/v1/venta/get-ventas-vista-previa?estado=CANCELADA
+
+### Obtener venta 1 completa
+GET http://localhost:8080/api/v1/venta/get-venta-completa/1
+

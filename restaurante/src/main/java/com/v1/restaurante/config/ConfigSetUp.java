@@ -12,11 +12,14 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.io.IOException;
-import java.nio.file.*;
-import java.util.HashSet;
+import java.nio.file.FileAlreadyExistsException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Set;
 
-@Configuration @Slf4j
+@Configuration
+@Slf4j
 public class ConfigSetUp implements CommandLineRunner {
 
     private final PasswordEncoder passwordEncoder;
@@ -50,30 +53,34 @@ public class ConfigSetUp implements CommandLineRunner {
                 log.error("NO SE PUEDE ESCRIBIR EN LA CARPETA PARA ALMACENAR IMAGENES.");
                 System.exit(1);
             }
-        } catch (FileAlreadyExistsException e){
+        } catch (FileAlreadyExistsException e) {
             log.warn("La carpeta para guardar imagenes ya existe.");
         }
     }
 
     void inicializarUsuarios() {
         if (repositorioRol.count() == 0) {
-            Set<Permiso> permisos = new HashSet<>();
-            Permiso permiso = new Permiso(null, "ADMINISTRAR_MENU", null);
-            permisos.add(permiso);
+            Permiso permisoAdmin = new Permiso(null, "ADMINISTRAR", null);
+            Permiso permisoVendedor = new Permiso(null, "VENTA", null);
 
-            Set<Rol> roles = new HashSet<>();
-            Rol rol = new Rol(null, "ADMIN", null, permisos);
-            roles.add(rol);
+            Set<Permiso> permisosAdmin = Set.of(permisoAdmin);
+            Set<Permiso> permisosVendedor = Set.of(permisoVendedor);
 
-            permiso.setRoles(roles);
+            Rol rolAdmin = new Rol(null, "ADMIN", null, permisosAdmin);
+            Rol rolVendedor = new Rol(null, "VENDEDOR", null, permisosVendedor);
 
+            Set<Rol> rolesAdmin = Set.of(rolAdmin);
+            Set<Rol> rolesVendedor = Set.of(rolVendedor);
 
-            repositorioRol.saveAll(roles);
+            permisoAdmin.setRoles(rolesAdmin);
+            permisoVendedor.setRoles(rolesVendedor);
 
-            String encodedPsw = passwordEncoder.encode(pswAdmin);
-            Usuario usuario = new Usuario(null, "admin", encodedPsw, true, false, false, false, null, null, roles);
+            repositorioRol.saveAll(rolesAdmin);
+            repositorioRol.saveAll(rolesVendedor);
 
-            repositorioUsuario.save(usuario);
+            String encodedPswAdmin = passwordEncoder.encode(pswAdmin);
+            Usuario admin = new Usuario(null, "admin", encodedPswAdmin, true, true, true, true, null, null, rolesAdmin);
+            repositorioUsuario.save(admin);
         }
     }
 
@@ -83,3 +90,4 @@ public class ConfigSetUp implements CommandLineRunner {
         this.inicializarUsuarios();
     }
 }
+

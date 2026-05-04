@@ -1,4 +1,6 @@
 package com.v1.restaurante.dto;
 
-public record AuthResponse(String JWT) {
+import java.util.List;
+
+public record AuthResponse(String JWT, List<String> roles) {
 }
