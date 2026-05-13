@@ -4,6 +4,7 @@ import com.v1.restaurante.dto.CrearVentaDTO;
 import com.v1.restaurante.dto.EditarVentaDTO;
 import com.v1.restaurante.dto.OrdenVentaDTO;
 import com.v1.restaurante.dto.RespuestaVentaCompletaDTO;
+import com.v1.restaurante.dto.DividirOrdenRespuestaDTO;
 
 import java.util.List;
 
@@ -18,5 +19,8 @@ public interface VentaService {
 
     List<RespuestaVentaCompletaDTO> obtenerPendientes();
 
-}
+    RespuestaVentaCompletaDTO obtenerPendiente(Long id);
 
+    DividirOrdenRespuestaDTO dividirOrden(Long idVentaOriginal, CrearVentaDTO nuevaOrdenDTO);
+
+}

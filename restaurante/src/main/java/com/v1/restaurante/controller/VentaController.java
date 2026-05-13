@@ -1,6 +1,7 @@
 package com.v1.restaurante.controller;
 
 import com.v1.restaurante.dto.CrearVentaDTO;
+import com.v1.restaurante.dto.DividirOrdenRespuestaDTO;
 import com.v1.restaurante.dto.EditarVentaDTO;
 import com.v1.restaurante.dto.OrdenVentaDTO;
 import com.v1.restaurante.dto.RespuestaVentaCompletaDTO;
@@ -52,9 +53,17 @@ public class VentaController {
         return ResponseEntity.ok(respuesta);
     }
 
-//    @GetMapping("/get-venta-completa/{id}")
-//    public ResponseEntity<RespuestaVentaCompletaDTO> obtenerVentaCompleta(@PathVariable Long id) {
-//        RespuestaVentaCompletaDTO respuesta = ventaService.obtenerVentaCompleta(id);
-//        return ResponseEntity.ok(respuesta);
-//    }
+    @GetMapping("/get-venta-pendiente/{id}")
+    public ResponseEntity<RespuestaVentaCompletaDTO> obtenerVistaPrevia(@PathVariable Long id) {
+        RespuestaVentaCompletaDTO respuesta = ventaService.obtenerPendiente(id);
+        return ResponseEntity.ok(respuesta);
+    }
+
+    @PostMapping("/dividir/{id}")
+    public ResponseEntity<DividirOrdenRespuestaDTO> dividirOrden(@PathVariable Long id,
+                                                                 @Valid @RequestBody CrearVentaDTO nuevaOrdenDTO) {
+        DividirOrdenRespuestaDTO respuesta = ventaService.dividirOrden(id, nuevaOrdenDTO);
+        return ResponseEntity.status(HttpStatus.CREATED).body(respuesta);
+    }
+
 }

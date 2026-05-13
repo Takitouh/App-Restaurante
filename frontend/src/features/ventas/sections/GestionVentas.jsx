@@ -5,6 +5,7 @@ import BotonConfirmarVenta from "../elements/BotonConfirmarVenta.jsx";
 import BotonEditarVenta from "../elements/BotonEditarVenta.jsx";
 import BotonCancelarVenta from "../elements/BotonCancelarVenta.jsx";
 import BotonNuevaVenta from "../elements/BotonNuevaVenta.jsx";
+import BotonDividirVenta from "../elements/BotonDividirVenta.jsx";
 import VentaService from "../../../services/VentaService.js";
 
 export default function GestionVentas() {
@@ -36,6 +37,15 @@ export default function GestionVentas() {
     const formatearPrecio = (precio) => {
         return `$${Number(precio).toLocaleString('es-CO')}`;
     };
+
+    const handleDividir = (venta) => {
+        localStorage.setItem("idVenta", venta.id);
+        navigate('/ventas/dividir-orden', {
+            state: {
+                venta: venta
+            }
+        })
+    }
 
     // Info guardada en localStorage para redundancia y en estado para el manejo principal
     const handleEditar = (venta) => {
@@ -160,6 +170,8 @@ export default function GestionVentas() {
                                             id={venta.id}
                                             funcionCancelar={() => handleCancelar(venta.id)}
                                         />
+                                        <BotonDividirVenta funcionDividir={() => handleDividir(venta)} />
+
                                     </div>
                                 </div>
                             </div>

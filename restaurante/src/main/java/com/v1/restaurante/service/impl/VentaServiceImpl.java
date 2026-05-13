@@ -215,6 +215,137 @@ public class VentaServiceImpl implements VentaService {
         return respuesta;
     }
 
+    @Override
+    public RespuestaVentaCompletaDTO obtenerPendiente(Long id) {
+        log.debug("Obteniendo venta con ID: {}", id);
+
+        Venta venta = ventaRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Venta con id " + id + " no encontrada"));
+
+        if (!venta.getEstado().equals(VentaEstado.PENDIENTE)) {
+            throw new IllegalStateException("Se intento obtener una venta con ID:" + id + "y su estado NO es pendiente");
+        }
+
+        RespuestaVentaCompletaDTO respuesta = new RespuestaVentaCompletaDTO(venta.getId(), venta.getTotal(), venta.getPropina(), venta.getCreadoEn(), venta.getMesa().getNumMesa(),
+                // Se obtiene todos los detalle venta de cada venta
+                ventaRepository.findAllDetalleVentaById(venta.getId()).stream()
+                        .map(detalleVenta -> {
+                            BigDecimal subTotal = detalleVenta.getPrecioUnitario().multiply(BigDecimal.valueOf(detalleVenta.getCantidad()));
+                            return new RespuestaDetalleVentaDTO(detalleVenta.getId(), detalleVenta.getPlato().getId(), detalleVenta.getPlato().getNombre(), detalleVenta.getCantidad(), subTotal);
+                        }).toList());
+
+        return respuesta;
+    }
+
+
+    @Override
+    @Transactional
+    public DividirOrdenRespuestaDTO dividirOrden(Long idVentaOriginal, CrearVentaDTO nuevaOrdenDTO) {
+        log.debug("Dividiendo venta con id: {}", idVentaOriginal);
+
+        Venta ventaOriginal = ventaRepository.findById(idVentaOriginal)
+                .orElseThrow(() -> new EntityNotFoundException("Venta con id " + idVentaOriginal + " no encontrada"));
+
+        if (!ventaOriginal.getEstado().equals(VentaEstado.PENDIENTE)) {
+            throw new IllegalStateException("Solo se pueden dividir ventas en estado PENDIENTE");
+        }
+
+        if (!Objects.equals(ventaOriginal.getMesa().getNumMesa(), nuevaOrdenDTO.numMesa())) {
+            throw new IllegalStateException("La division solo es valida dentro de la misma mesa");
+        }
+
+        List<DetalleVenta> detallesOriginales = ventaRepository.findAllDetalleVentaById(ventaOriginal.getId());
+        if (detallesOriginales.isEmpty()) {
+            throw new IllegalStateException("La venta original no tiene detalles para dividir");
+        }
+
+        Map<Long, Integer> cantidadOriginalPorPlato = new HashMap<>();
+        for (DetalleVenta detalle : detallesOriginales) {
+            Long idPlato = detalle.getPlato().getId();
+            cantidadOriginalPorPlato.merge(idPlato, detalle.getCantidad(), Integer::sum);
+        }
+
+        Map<Long, Integer> cantidadNuevaPorPlato = new HashMap<>();
+        for (CrearDetalleVentaDTO detalleDTO : nuevaOrdenDTO.detallesVenta()) {
+            Long idPlato = detalleDTO.idPlato();
+            if (!cantidadOriginalPorPlato.containsKey(idPlato)) {
+                throw new IllegalStateException("El plato con id " + idPlato + " no existe en la orden original");
+            }
+            cantidadNuevaPorPlato.merge(idPlato, detalleDTO.cantidad(), Integer::sum);
+        }
+
+        for (Map.Entry<Long, Integer> entry : cantidadNuevaPorPlato.entrySet()) {
+            int cantidadOriginal = cantidadOriginalPorPlato.getOrDefault(entry.getKey(), 0);
+            if (entry.getValue() > cantidadOriginal) {
+                throw new IllegalStateException("Cantidad solicitada supera la disponible para el plato " + entry.getKey());
+            }
+        }
+
+        List<CrearDetalleVentaDTO> detallesRestantes = new ArrayList<>();
+        int totalRestante = 0;
+        for (Map.Entry<Long, Integer> entry : cantidadOriginalPorPlato.entrySet()) {
+            int cantidadNueva = cantidadNuevaPorPlato.getOrDefault(entry.getKey(), 0);
+            int restante = entry.getValue() - cantidadNueva;
+            if (restante > 0) {
+                detallesRestantes.add(new CrearDetalleVentaDTO(entry.getKey(), restante));
+                totalRestante += restante;
+            }
+        }
+
+        if (totalRestante < 1) {
+            throw new IllegalStateException("La orden original debe conservar al menos un producto");
+        }
+
+        UserDetailsImpl userDetails = (UserDetailsImpl) authPrincipalWrapper.getPrincipal();
+        Long idUser = userDetails.getIdUser();
+        Vendedor vendedor = repositoryVendedor.findVendedorByIdUser(idUser)
+                .orElseThrow(() -> new EntityNotFoundException("Vendedor no encontrado para dividir la venta, idUser: " + idUser));
+
+        Venta nuevaVenta = new Venta();
+        nuevaVenta.setEstado(VentaEstado.PENDIENTE);
+        nuevaVenta.setMesa(ventaOriginal.getMesa());
+        nuevaVenta.setTotal(BigDecimal.ZERO);
+        nuevaVenta.setPropina(BigDecimal.ZERO);
+        nuevaVenta.setVendedor(vendedor);
+        ventaRepository.save(nuevaVenta);
+
+        CalcularTotalVentaConDetalleVentaDTO resultadoNuevaVenta = calcularDetallesYTotal(
+                nuevaOrdenDTO.detallesVenta(),
+                nuevaOrdenDTO.propina()
+        );
+
+        for (DetalleVenta detalle : resultadoNuevaVenta.detalleVentas()) {
+            detalle.setVenta(nuevaVenta);
+            detalleVentaRepository.save(detalle);
+        }
+
+        nuevaVenta.setPropina(nuevaOrdenDTO.propina());
+        nuevaVenta.setTotal(resultadoNuevaVenta.total());
+        ventaRepository.save(nuevaVenta);
+
+        detalleVentaRepository.deleteAll(detallesOriginales);
+
+        CalcularTotalVentaConDetalleVentaDTO resultadoVentaOriginal = calcularDetallesYTotal(
+                detallesRestantes,
+                ventaOriginal.getPropina()
+        );
+
+        for (DetalleVenta detalle : resultadoVentaOriginal.detalleVentas()) {
+            detalle.setVenta(ventaOriginal);
+            detalleVentaRepository.save(detalle);
+        }
+
+        ventaOriginal.setTotal(resultadoVentaOriginal.total());
+        ventaRepository.save(ventaOriginal);
+
+        return new DividirOrdenRespuestaDTO(
+                ventaOriginal.getId(),
+                ventaOriginal.getTotal(),
+                ventaOriginal.getPropina(),
+                nuevaVenta.getId(),
+                nuevaVenta.getTotal(),
+                nuevaVenta.getPropina()
+        );
+    }
 
     private CalcularTotalVentaConDetalleVentaDTO calcularDetallesYTotal(List<CrearDetalleVentaDTO> detallesVenta,
                                                                         BigDecimal propina) {

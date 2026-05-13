@@ -664,7 +664,8 @@ header {
 }
 
 .boton-editar-venta,
-.boton-cancelar-venta {
+.boton-cancelar-venta,
+.boton-dividir-venta{
     padding: 0.6rem;
     display: flex;
     align-items: center;
@@ -983,5 +984,432 @@ header {
         flex-wrap: wrap;
         width: 19%;
         height: auto;
+    }
+}
+
+/* === DIVIDIR ÓRDENES - Layout === */
+.dividir-orden-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: linear-gradient(to bottom, #f8f8f8, #f0ede8);
+}
+
+.dividir-orden-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--color-secundario);
+    color: var(--color-blanco);
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.dividir-topbar-izquierda {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.dividir-orden-badge {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.dividir-mesa-label {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.dividir-titulo {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    font-family: var(--fuente-primaria);
+    letter-spacing: 0.5px;
+}
+
+.dividir-orden-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    padding: 2rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.dividir-panel {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-blanco);
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s ease;
+}
+
+.dividir-panel:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.dividir-panel-izquierdo {
+    border-left: 4px solid var(--color-primario);
+}
+
+.dividir-panel-derecho {
+    border-right: 4px solid #16a34a;
+}
+
+.dividir-panel-header {
+    background: linear-gradient(to right, #f9fafb, #f0f0f0);
+    padding: 1.25rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.dividir-panel-titulo {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1f2937;
+    font-family: var(--fuente-primaria);
+}
+
+.dividir-panel-subtitulo {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+.dividir-panel-footer {
+    padding: 0.8rem;
+    border-top: 1px solid #e5e7eb;
+    background: linear-gradient(to right, #fafafa, #f9f9f9);
+}
+
+.dividir-items-lista {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.dividir-nueva-orden-contenido {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.dividir-estado-vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+    color: #9ca3af;
+}
+
+.dividir-vacio-icono {
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+}
+
+.dividir-vacio-texto {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.dividir-footer-acciones {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: linear-gradient(to right, #fafafa, #f9f9f9);
+}
+
+.boton-revertir,
+.boton-crear-orden {
+    flex: 1;
+    padding: 0.6rem 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.boton-revertir {
+    background-color: #fef3f2;
+    color: var(--color-primario);
+    border: 1px solid #fbcbca;
+}
+
+.boton-revertir:hover:not(:disabled) {
+    background-color: #fde8e8;
+    border-color: var(--color-primario);
+    box-shadow: 0 2px 6px rgba(164, 92, 96, 0.15);
+}
+
+.boton-crear-orden {
+    background-color: #dcfce7;
+    color: #16a34a;
+    border: 1px solid #a7f3d0;
+}
+
+.boton-crear-orden:hover:not(:disabled) {
+    background-color: #bbf7d0;
+    border-color: #16a34a;
+    box-shadow: 0 2px 6px rgba(22, 163, 74, 0.15);
+}
+
+.boton-desactivado {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.dividir-hint {
+    margin: 0.3rem 0 0 0;
+    font-size: 0.8rem;
+    color: #6b7280;
+    text-align: center;
+    font-style: italic;
+}
+
+/* ─── Items Izquierda (Orden Original) ─── */
+.dividir-item-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, #f9fafb, #f3f4f6);
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.dividir-item-card:hover {
+    border-color: var(--color-primario);
+    background: linear-gradient(135deg, #fef3f2, #fde8e8);
+    box-shadow: 0 2px 8px rgba(164, 92, 96, 0.1);
+}
+
+.dividir-item-card.dividir-item-seleccionado {
+    background: linear-gradient(135deg, #d4ada5, #d99a8f);
+    border-color: var(--color-primario);
+    box-shadow: 0 4px 12px rgba(164, 92, 96, 0.2);
+}
+
+.dividir-item-card.dividir-item-seleccionado .dividir-item-nombre,
+.dividir-item-card.dividir-item-seleccionado .dividir-item-precio-unitario,
+.dividir-item-card.dividir-item-seleccionado .dividir-item-disponible {
+    color: var(--color-blanco);
+}
+
+.dividir-item-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+}
+
+.dividir-item-nombre {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #1f2937;
+    font-family: var(--fuente-primaria);
+    overflow: scroll;
+    white-space: normal;
+}
+
+.dividir-item-precio-unitario {
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+.dividir-item-controles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-end;
+}
+
+.dividir-item-disponible {
+    font-size: 0.85rem;
+    color: #6b7280;
+    white-space: nowrap;
+}
+
+.dividir-selector-cantidad {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+}
+
+/* ─── Items Carrito (Panel Derecho) ─── */
+.item-carrito {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.75rem;
+    background: linear-gradient(135deg, #f0fdf4, #f0fdf4);
+    border: 1px solid #dcfce7;
+    border-left: 3px solid #16a34a;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.item-carrito:hover {
+    background: linear-gradient(135deg, #dcfce7, #d1fae5);
+    box-shadow: 0 2px 8px rgba(22, 163, 74, 0.1);
+}
+
+.item-nombre {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #1f2937;
+    font-family: var(--fuente-primaria);
+}
+
+.item-precio-unitario {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+.item-cantidad-controles {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+}
+
+.dividir-item-cantidad-fija {
+    font-weight: 600;
+    color: #1f2937;
+    font-size: 0.9rem;
+}
+
+.item-subtotal {
+    font-weight: 700;
+    color: #16a34a;
+    font-size: 1.2rem;
+}
+
+/* ─── Propina y Totales (Estilos existentes mejorados) ─── */
+.carrito-propina {
+    padding: 0.5rem 0.6rem;
+    background: linear-gradient(to right, #fafafa, #f9f9f9);
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.label-propina {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+    color: #1f2937;
+    font-size: 0.9rem;
+}
+
+.input-propina {
+    width: 100%;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.input-propina:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(164, 92, 96, 0.1);
+}
+
+.carrito-totales {
+    padding: 0.7rem 1.25rem;
+    background: linear-gradient(to bottom, #fafafa, #f3f4f6);
+    border-top: 1px solid #e5e7eb;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+    color: #374151;
+}
+
+.total-row span:first-child {
+    font-weight: 500;
+}
+
+.total-monto {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.total-row.total-final {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0;
+    border-top: 2px solid #e5e7eb;
+    font-size: 1.2rem;
+}
+
+.total-row.total-final span:first-child {
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.total-monto-final {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #16a34a;
+}
+
+/* ─── Mensajes ─── */
+.dividir-mensaje {
+    padding: 1rem;
+    margin: 1rem;
+    border-radius: 6px;
+    font-weight: 500;
+    animation: slideIn 0.3s ease;
+}
+
+.dividir-mensaje-exito {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    border-left: 4px solid #16a34a;
+}
+
+.dividir-mensaje-error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }

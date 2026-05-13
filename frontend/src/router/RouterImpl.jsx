@@ -7,6 +7,8 @@ import GestionPlatosPagina from "../pages/GestionPlatosPagina.jsx";
 import GestionMesasPagina from "../pages/GestionMesasPagina.jsx";
 import GestionVentasPagina from "../pages/GestionVentasPagina.jsx";
 import GestionOrdenesPagina from "../pages/GestionOrdenesPagina.jsx";
+import DividirOrdenesPagina from "../pages/DividirOrdenesPagina.jsx";
+
 import GestionVendedoresPagina from "../pages/GestionVendedoresPagina.jsx";
 
 export default function RouterImpl() {
@@ -23,6 +25,7 @@ export default function RouterImpl() {
                 <Route path={"/admin/vendedor"} element={<GestionVendedoresPagina/>}/>
                 <Route path={"/ventas"} element={<GestionVentasPagina/>}/>
                 <Route path={"/ventas/orden"} element={<GestionOrdenesPagina/>}/>
+                <Route path={"/ventas/dividir-orden"} element={<DividirOrdenesPagina/>}/>
 
 
             </Routes>

@@ -24,6 +24,27 @@ const VentaService = {
             return []
         }
     },
+    obtenerPendiente: async function (id) {
+        try {
+            let url = `/api/v1/venta/get-venta-pendiente/${id}`
+
+            const respuesta = await fetch(url, {
+                method: "GET",
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+            })
+
+            if (!respuesta.ok) {
+                return respuesta.status
+            }
+
+            return await respuesta.json()
+        } catch (e) {
+            console.error("Error de conexión (Servidor caído o sin internet):", e)
+            return []
+        }
+    },
 
     // obtenerVentaCompleta: async function (id) {
     //     try {
@@ -152,8 +173,35 @@ const VentaService = {
             console.error("Error de conexión (Servidor caído o sin internet):", e)
             return false
         }
-    }
+    },
+
+    dividirOrden: async function (idVentaOriginal, nuevaOrdenDTO) {
+        try {
+            const ventaJson = JSON.stringify({
+                numMesa: nuevaOrdenDTO.numMesa,
+                propina: nuevaOrdenDTO.propina,
+                detallesVenta: nuevaOrdenDTO.detallesVenta
+            })
+
+            const respuesta = await fetch(`/api/v1/venta/dividir/${idVentaOriginal}`, {
+                method: "POST",
+                headers: {'Content-Type': 'application/json'},
+                body: ventaJson
+            })
+
+            if (!respuesta.ok) {
+                const respuestaText = await respuesta.text()
+                console.error("El servidor rechazo la division. Status:", respuesta.status)
+                return {status: respuesta.status, content: respuestaText}
+            }
+
+            const respuestaJson = await respuesta.json()
+            return {status: respuesta.status, data: respuestaJson}
+        } catch (e) {
+            console.error("Error de conexion (Servidor caido o sin internet):", e)
+            return {status: 500, content: ""}
+        }
+    },
 }
 
 export default VentaService
-

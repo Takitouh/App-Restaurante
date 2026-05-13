@@ -74,4 +74,26 @@
 .input-propina{
     border: 1px solid #d1d5db;
     border-radius: 4px;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.input-propina:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(164, 92, 96, 0.1);
+}
+
+.input-cantidad {
+    width: 2.5rem;
+    height: 1.8rem;
+    text-align: center;
+    padding: 0.25rem;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-weight: 600;
+    background: var(--color-blanco);
+    font-size: 0.9rem;
 }
