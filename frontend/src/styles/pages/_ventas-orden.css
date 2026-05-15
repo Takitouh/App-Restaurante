@@ -1,0 +1,200 @@
+.gestion-ordenes-container {
+    display: flex;
+    height: 100vh;
+}
+
+.panel-productos {
+    width: 65%;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.panel-productos-header {
+    margin-bottom: 1.5rem;
+}
+
+.panel-productos-header h2 {
+    margin: 1rem 0;
+}
+
+.boton-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.busqueda-wrapper {
+    margin-bottom: 1rem;
+}
+
+.input-busqueda-platos {
+    width: 100%;
+    padding: 0.75rem 1rem;
+}
+
+.categorias-filtro {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.boton-categoria-filtro {
+    padding: 0.5rem 1rem;
+}
+
+.grid-platos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* Panel Carrito */
+.panel-carrito {
+    width: 35%;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.carrito-header {
+    margin-bottom: 1.5rem;
+}
+
+.carrito-header h3 {
+    margin: 0;
+}
+
+.carrito-mesa {
+    margin-bottom: 1.5rem;
+}
+
+.carrito-items {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+}
+
+.carrito-vacio {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.icono-carrito-vacio {
+    margin-bottom: 0.5rem;
+}
+
+.lista-items-carrito {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.item-carrito {
+    padding: 0.75rem;
+}
+
+.item-carrito-info {
+    margin-bottom: 0.5rem;
+}
+
+.item-carrito-info h4 {
+    margin: 0 0 0.25rem 0;
+}
+
+.item-carrito-info p {
+    margin: 0;
+}
+
+.boton-eliminar-item {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.item-cantidad-controles {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.boton-cantidad {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.input-cantidad {
+    width: 3rem;
+    text-align: center;
+    padding: 0.25rem;
+}
+
+.item-subtotal {
+    margin-left: auto;
+}
+
+.carrito-propina {
+    margin-bottom: 1rem;
+}
+
+.carrito-totales {
+    padding: 1rem 0;
+    margin-bottom: 1rem;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.total-row.total-final {
+    padding-top: 0.75rem;
+}
+
+.boton-crear-orden {
+    width: 100%;
+    padding: 1rem;
+}
+
+/* TarjetaPlato */
+.tarjeta-plato {
+    padding: 1rem;
+    text-align: center;
+}
+
+.tarjeta-plato-imagen-wrapper {
+    margin-bottom: 0.75rem;
+}
+
+.tarjeta-plato-imagen {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto;
+    display: block;
+}
+
+.tarjeta-plato-info {
+    text-align: center;
+}
+
+.tarjeta-plato-nombre {
+    margin: 0 0 0.5rem 0;
+}
+
+.tarjeta-plato-precio {
+    margin: 0;
+}
+
+.input-propina{
+    width: 100%;
+    padding: .12rem .2rem;
+}
+

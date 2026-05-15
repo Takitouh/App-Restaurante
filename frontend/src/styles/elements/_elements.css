@@ -4,7 +4,7 @@ header {
 }
 
 body {
-    background: radial-gradient(circle at center, #A45C60 0%, #B87E7A 25%, #CC9F94 50%, #D9B3AB 75%, #D4ADA5 100%);
+    background: radial-gradient(circle at center, var(--color-primario) 0%, var(--color-secundario) 25%, var(--color-terciario) 50%, var(--color-rosa-700) 75%, var(--color-rosa-300) 100%);
 }
 
 input {
@@ -27,4 +27,3 @@ html {
 label, p, div, button {
     font-family: var(--fuente-secundaria);
 }
-

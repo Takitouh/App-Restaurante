@@ -1,0 +1,118 @@
+.ventas-header-principal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.ventas-contador {
+    margin-top: 0.5rem;
+}
+
+.contenedor-ventas-pendientes {
+    width: 100%;
+}
+
+.mensaje-sin-ventas {
+    padding: 3rem;
+    text-align: center;
+}
+
+.icono-vacio {
+    margin-bottom: 1rem;
+}
+
+.texto-principal {
+    margin-bottom: 0.5rem;
+}
+
+.grid-ventas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.venta-wrapper {
+    padding: 1.5rem;
+}
+
+.venta-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 1rem;
+}
+
+.venta-numero {
+    margin: 0;
+}
+
+.venta-info-secundaria {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.3rem;
+}
+
+.venta-badge-estado {
+    padding: 0.3rem 0.8rem;
+}
+
+.venta-items {
+    margin-bottom: 1rem;
+    padding: 1rem 0;
+}
+
+.venta-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.venta-total-wrapper {
+    margin-bottom: 1rem;
+}
+
+.venta-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 0.5rem;
+}
+
+.venta-botones {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.botones-secundarios {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.boton-confirmar-venta,
+.boton-nueva-venta {
+    width: 100%;
+    padding: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.boton-editar-venta,
+.boton-cancelar-venta,
+.boton-dividir-venta{
+    padding: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.boton-nueva-venta {
+    padding: 0.75rem 1.5rem;
+    gap: 0.5rem;
+}
+

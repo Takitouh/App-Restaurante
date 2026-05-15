@@ -41,21 +41,36 @@ export default function LogInCard() {
 
     return (
         <AuthCard>
-            <label>
-                <span className={"error-msj"}>{errorMsj}</span>
-                <h5>Usuario</h5>
-                <input name={"usuario"} type={"text"} onChange={(e) => {
-                    setUsuario(e.target.value)
-                }}/>
+            <label className={"auth-card__field"}>
+                <span className={"auth-card__error error-msj"}>{errorMsj}</span>
+                <h5 className={"auth-card__label"}>Usuario</h5>
+                <input
+                    className={"auth-card__input"}
+                    name={"usuario"}
+                    type={"text"}
+                    onChange={(e) => {
+                        setUsuario(e.target.value)
+                    }}
+                />
             </label>
-            <label>
-                <h5>Contraseña</h5>
-                <input name={"password"} type={"password"} onChange={(e) => {
-                    setPsw(e.target.value)
-                }}/>
+            <label className={"auth-card__field"}>
+                <h5 className={"auth-card__label"}>Contraseña</h5>
+                <input
+                    className={"auth-card__input"}
+                    name={"password"}
+                    type={"password"}
+                    onChange={(e) => {
+                        setPsw(e.target.value)
+                    }}
+                />
             </label>
-            <button type={"button"} className={"boton-stl-1"} onClick={manejarLogIn}>Entrar</button>
+            <button
+                type={"button"}
+                className={"auth-card__button boton-stl-1"}
+                onClick={manejarLogIn}
+            >
+                Entrar
+            </button>
         </AuthCard>
     )
 }
-

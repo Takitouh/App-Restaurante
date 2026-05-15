@@ -1,0 +1,37 @@
+.auth-card {
+    background-color: var(--color-blanco);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: min(90%, 300px);
+    margin: 2.5rem auto;
+}
+
+.auth-card--bordered {
+    border: var(--color-negro) 4px solid;
+    border-radius: var(--radio-borde-carta);
+}
+
+.auth-card__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.auth-card__label {
+    margin: 0;
+}
+
+.auth-card__input {
+    width: 100%;
+}
+
+.auth-card__error {
+    min-height: 1rem;
+}
+
+.auth-card__button {
+    align-self: center;
+}
+

@@ -33,6 +33,8 @@
     text-decoration: none;
     color: var(--color-negro);
     background-color: inherit;
+    font-size: 1.3rem;
+    font-family: var(--fuente-secundaria);
 }
 
 .error-msj{
@@ -72,7 +74,7 @@
 
 /* === GESTION VENTAS === */
 .ventas-contador {
-    color: #666;
+    color: var(--color-gris-600);
     font-size: 1.1rem;
 }
 
@@ -82,32 +84,32 @@
 
 .texto-principal {
     font-size: 1.3rem;
-    color: #666;
+    color: var(--color-gris-600);
 }
 
 .texto-secundario {
-    color: #999;
+    color: var(--color-gris-450);
 }
 
 .mensaje-sin-ventas {
-    background: white;
+    background: var(--color-blanco);
     border-radius: 12px;
 }
 
 .venta-numero {
     font-size: 1.5rem;
     font-weight: bold;
-    color: #1f2937;
+    color: var(--color-gris-800);
 }
 
 .venta-info-secundaria {
     font-size: 0.9rem;
-    color: #6b7280;
+    color: var(--color-gris-500);
 }
 
 .venta-badge-estado {
-    background: #fbbf24;
-    color: #78350f;
+    background: var(--color-amarillo-500);
+    color: var(--color-amarillo-900);
     border-radius: 999px;
     font-size: 0.7rem;
     font-weight: bold;
@@ -118,12 +120,12 @@
 }
 
 .item-cantidad-nombre {
-    color: #374151;
+    color: var(--color-gris-700);
 }
 
 .item-precio {
     font-weight: 600;
-    color: #1f2937;
+    color: var(--color-gris-800);
 }
 
 .propina-label{
@@ -157,34 +159,34 @@
 }
 
 .total-row.total-final {
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid var(--color-gris-200);
     font-size: 1.2rem;
     font-weight: bold;
 }
 
 .total-monto-final {
-    color: #D4A5A5;
+    color: var(--color-rosa-200);
     font-size: 1.5rem;
 }
 
 .item-nombre {
     font-size: 0.9rem;
     font-weight: 600;
-    color: #1f2937;
+    color: var(--color-gris-800);
 }
 
 .item-precio-unitario {
     font-size: 0.85rem;
-    color: #6b7280;
+    color: var(--color-gris-500);
 }
 
 .input-cantidad {
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--color-gris-300);
     border-radius: 4px;
     font-weight: 600;
 }
 
 .item-subtotal {
     font-weight: 600;
-    color: #1f2937;
+    color: var(--color-gris-800);
 }

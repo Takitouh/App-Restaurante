@@ -1,0 +1,33 @@
+.contenedor-categorias-viejas {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+    justify-content: center;
+}
+
+.categoria-vieja-wrapper {
+    position: relative;
+    padding: 1rem;
+    width: 48%;
+}
+
+.categoria-vieja-contenido {
+    display: flex;
+    flex-direction: row;
+    gap: .2rem;
+}
+
+.input-imagen {
+    font-size: 0.9rem;
+}
+
+.fila-nombre-activo{
+    display: flex;
+    flex-direction: row;
+    gap: .5rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
